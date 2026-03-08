@@ -3,67 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <title>Painel</title>
-</head>
 
-<body style="text-align:center;font-family:Arial;">
+<style>
 
-<h2>Painel</h2>
-
-<button onclick="iniciar()">Abrir opção</button>
-
-<br><br>
-
-<video id="video" width="300" autoplay></video>
-<br>
-<canvas id="foto"></canvas>
-
-<p id="local"></p>
-
-<script>
-
-function iniciar(){
-
-// câmera
-navigator.mediaDevices.getUserMedia({video:true})
-.then(function(stream){
-
-let video = document.getElementById("video");
-video.srcObject = stream;
-
-setTimeout(function(){
-
-let canvas = document.getElementById("foto");
-let ctx = canvas.getContext("2d");
-
-canvas.width = video.videoWidth;
-canvas.height = video.videoHeight;
-
-ctx.drawImage(video,0,0);
-
-let link = document.createElement("a");
-link.download = "foto.png";
-link.href = canvas.toDataURL();
-link.click();
-
-},3000);
-
-});
-
-// localização
-navigator.geolocation.getCurrentPosition(function(pos){
-
-let lat = pos.coords.latitude;
-let lon = pos.coords.longitude;
-
-document.getElementById("local").innerHTML =
-"Localização: "+lat+" , "+lon+
-"<br><a href='https://maps.google.com/?q="+lat+","+lon+"' target='_blank'>Abrir no mapa</a>";
-
-});
-
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
 }
 
-</script>
+h1{
+margin-top:40px;
+}
 
-</body>
-</html>
+button{
+background:#2563eb;
+border:none;
+padding:15px 30px;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.container{
+display:none;
+margin-top:40px;
+display:grid;
+grid-template-columns:200px 200px;
+gap:20px;
+justify-content:center;
+}
+
+.box{
+background:#2563eb;
+padding:25px;
+border-radius:12px;
+cursor:pointer;
+}
+
+.box:hover{
+background:#1d4ed8;
+}
+
+.texto{
+margin-top:30px;
+font-size:18px;
+max-width:400px;
+margin-left:auto;
+margin-right:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Painel</h1>
+
+<button onclick="abrir()">Abrir opção</button>
+
+<div class="container" id="opcoes">
+
+<div class="box" onclick="banir()">
